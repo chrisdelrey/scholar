@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 Scholar — Sign In</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23161b22'/><polygon points='50,18 8,48 50,58 92,48' fill='%2358a6ff' stroke='%233fb950' stroke-width='2'/><rect x='44' y='48' width='12' height='10' rx='2' fill='%233fb950'/><line x1='56' y1='45' x2='80' y2='30' stroke='%23d29922' stroke-width='3' stroke-linecap='round'/><circle cx='80' cy='28' r='5' fill='%23d29922'/></svg>">
+<style>
+  :root { --bg: #0d1117; --card: #161b22; --border: #30363d; --text: #c9d1d9; --dim: #8b949e; --green: #3fb950; --blue: #58a6ff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  .login-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 40px; width: 380px; max-width: 90%; }
+  h1 { font-size: 24px; margin-bottom: 4px; text-align: center; }
+  .sub { color: var(--dim); text-align: center; margin-bottom: 28px; font-size: 13px; }
+  label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--dim); }
+  input { width: 100%; padding: 10px 14px; background: var(--bg); border: 1px solid var(--border); color: var(--text); border-radius: 8px; font-size: 14px; margin-bottom: 16px; }
+  input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(88,166,255,0.15); }
+  button { width: 100%; padding: 12px; background: #238636; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #2ea043; }
+  .error { background: #f8514922; border: 1px solid #f85149; color: #f85149; padding: 10px; border-radius: 6px; margin-bottom: 16px; font-size: 13px; text-align: center; }
+  .footer { text-align: center; margin-top: 20px; font-size: 12px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="login-box">
+  <h1>🎓 Scholar</h1>
+  <p class="sub">Find and track scholarships for your student</p>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="POST">
+    <label>Username</label>
+    <input type="text" name="username" placeholder="Your username" value="{{ request.form.get('username', '') }}" autofocus>
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Your password">
+    <button type="submit">Sign In →</button>
+  </form>
+  <p class="footer">New family? <a href="/register" style="color:var(--blue);text-decoration:none">Create an account</a></p>
+</div>
+</body>
+</html>

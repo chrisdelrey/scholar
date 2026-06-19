@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+  scholar-dev:
+    image: scholarships-tracker:latest
+    environment:
+      - DB_PATH=/data/scholarships-dev.db
+      - OLLAMA_URL=http://10.100.2.41:11434
+      - OLLAMA_MODEL=llama3.1:8b
+      - APP_PASSWORD=dev
+    volumes:
+      - /mnt/nas/docker/swarm/scholarships/data:/data
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.hostname == docker-node1
+      labels:
+        - traefik.enable=true
+        - traefik.constraint-label=traefik-public
+        - traefik.http.routers.scholar-dev.rule=Host(`scholar-dev.cdlr.us`)
+        - traefik.http.routers.scholar-dev.tls=true
+        - traefik.http.routers.scholar-dev.tls.certresolver=letsencrypt
+        - traefik.http.routers.scholar-dev.entrypoints=websecure
+        - traefik.http.services.scholar-dev.loadbalancer.server.port=8000
+      resources:
+        limits:
+          memory: 256M
+          cpus: '0.5'
+        reservations:
+          memory: 128M
+          cpus: '0.25'
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+
+networks:
+  traefik-public:
+    external: true

@@ -1,0 +1,20 @@
+# Data
+data/
+*.db
+*.db-journal
+*.db-wal
+
+# Secrets
+.secret_key
+.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Docker
+*.tar
+
+# IDE
+.vscode/
+.idea/
